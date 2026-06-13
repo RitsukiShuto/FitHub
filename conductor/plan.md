@@ -1,39 +1,38 @@
-# Design: FitHub Project Setup
+# 001 — Foundation & Landing Page
 
-## Existing conventions honored
-- Source of truth: AGENTS.md
-- Language & framework: Next.js (TypeScript) with App Router
-- Folder structure pattern: App Router conventions (src/app, src/components, src/lib)
-- Naming conventions: Functional components with React hooks; TypeScript for type safety (AGENTS.md)
-- State / data-flow pattern: Supabase for Database and Authentication (AGENTS.md)
-- Testing setup: `npm test` mentioned; will initialize Vitest for Next.js (standard for modern Next.js/Supabase projects)
-- Specific rules being honored: Tailwind CSS for styling, shadcn/ui for components (AGENTS.md)
+## Context files (read for understanding — do not modify)
+- src/app/page.tsx — current home page to replace.
+- src/app/layout.tsx — global layout.
 
-## Technical approach
-The application is a Next.js (App Router) web app integrated with Supabase for data persistence and authentication. The core data model consists of `projects` (goal-oriented training phases) and `commits` (individual workout sessions). Each commit tracks training logs (exercises, sets, reps). Data flows from client-side forms through Next.js Server Actions to Supabase. AI feedback is generated via OpenAI by analyzing commit data and project goals, then persisted back to the database. The UI centers on a contribution heatmap that visualizes workout frequency and intensity.
+## Reference files (STRICT STYLE MATCH)
+- src/lib/services/project.ts — logic for projects.
 
-## Modules / components touched
-- `Database Schema` — Defines Postgres tables for `profiles`, `projects`, `commits`, and `exercises`.
-- `Supabase Client` — Shared infrastructure for DB access and Auth.
-- `Project Service` — Core logic for creating and tracking workout goals.
-- `Commit Service` — Logic for logging sessions, validation, and progress tracking.
-- `AI Service` — OpenAI integration to generate actionable training advice.
-- `Heatmap Component` — Contribution graph visualization.
+## Required Skills
+- /writing-skill
 
-## Patterns / abstractions
-- **Server Actions**: Used for all data mutations (Project creation, Commit logging) to minimize client-side logic.
-- **Service Layer**: Business logic (AI calls, goal calculations) abstracted into standalone services in `src/lib/services`.
-- **Supabase Auth**: Leveraging Supabase for user session management.
+## Files to create/modify (suggested)
+- src/app/page.tsx — modify (GitHub Light landing page)
+- src/components/ui/button.tsx — create (shadcn-like button)
+- src/components/ui/card.tsx — create (shadcn-like card)
+- src/components/ui/input.tsx — create (shadcn-like input)
 
-## Trade-offs
-- Chose **Supabase** over a custom Express/Node backend to leverage rapid development of Auth and DB features as per AGENTS.md.
-- Chose **shadcn/ui** for UI components to ensure a professional look with minimal boilerplate, as specified in AGENTS.md.
-- Chose **Vitest** for testing as it integrates seamlessly with Next.js and is faster than Jest for modern ESM projects.
+## Description
+Re-implement the landing page with a "GitHub Light" aesthetic. Include a hero section with the text "トレーニングを、コミットしよう。", a Google Sign-in button, and a feature preview (code snippet and mini heatmap). Create basic UI atoms (Button, Card, Input) following shadcn/ui patterns to be used throughout the app.
 
-## Out of scope (technical)
-- React Native / iOS implementation (reserved for future phase).
-- Real-time features (websockets).
-- Multi-tenancy beyond standard user isolation.
+## Acceptance
+- [ ] Home screen renders with "トレーニングを、コミットしよう。" hero.
+- [ ] Google Sign-in button is present and functional.
+- [ ] UI elements (buttons, cards) match the GitHub Light aesthetic.
+- [ ] Feature preview includes a static heatmap and code-like snippet.
 
-## Gaps for human attention
-- None identified; AGENTS.md and scope.md are well-aligned.
+## Needs tests
+no
+
+---
+
+## Implementation log (filled by dev after successful commit)
+- Commit: <hash> — <subject>
+- Files modified:
+  - path/to/file.ext (created | modified)
+- Tests added: <count> (vitest) | none required
+- Notes: <surprises, follow-ups, or any file touched outside the suggested list with reason>e suggested list with reason>
