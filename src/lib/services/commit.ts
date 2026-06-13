@@ -1,5 +1,5 @@
 import { supabase } from '../supabase';
-import { Commit, CreateCommitInput } from '@/types';
+import { Commit, CreateCommitInput, Exercise } from '@/types';
 
 export const commitService = {
   async recordCommit(userId: string, input: CreateCommitInput): Promise<Commit> {
@@ -126,5 +126,27 @@ export const commitService = {
     }
 
     return data || [];
+  },
+
+  async getLatestPerformance(userId: string, exerciseName: string): Promise<Exercise | null> {
+    const { data, error } = await supabase
+      .from('exercises')
+      .select(`
+        *,
+        commits!inner (
+          user_id,
+          date
+        )
+      `)
+      .eq('commits.user_id', userId)
+      .eq('name', exerciseName)
+      .order('date', { foreignTable: 'commits', ascending: false })
+      .limit(1);
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data && data.length > 0 ? data[0] : null;
   },
 };

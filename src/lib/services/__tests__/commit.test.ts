@@ -154,4 +154,35 @@ describe('commitService', () => {
     expect(updateMock).toHaveBeenCalledWith({ ai_feedback: 'Great job!' });
     expect(eqMock).toHaveBeenCalledWith('id', 'commit-123');
   });
+
+  it('gets latest performance for an exercise', async () => {
+    const fromMock = vi.mocked(supabase.from);
+    const mockExercise = { id: 'ex-1', name: 'Bench Press', weight: 80, reps: 10, sets: 3 };
+
+    const selectMock = vi.fn().mockReturnThis();
+    const eqMock1 = vi.fn().mockReturnThis();
+    const eqMock2 = vi.fn().mockReturnThis();
+    const orderMock = vi.fn().mockReturnThis();
+    const limitMock = vi.fn().mockResolvedValue({ data: [mockExercise], error: null });
+
+    fromMock.mockImplementation(() => ({
+      select: selectMock,
+      eq: eqMock1.mockImplementation(() => ({
+        eq: eqMock2.mockImplementation(() => ({
+          order: orderMock.mockImplementation(() => ({
+            limit: limitMock,
+          })),
+        })),
+      })),
+    } as any));
+
+    const result = await commitService.getLatestPerformance(userId, 'Bench Press');
+
+    expect(fromMock).toHaveBeenCalledWith('exercises');
+    expect(selectMock).toHaveBeenCalledWith(expect.stringContaining('commits!inner'));
+    expect(eqMock1).toHaveBeenCalledWith('commits.user_id', userId);
+    expect(eqMock2).toHaveBeenCalledWith('name', 'Bench Press');
+    expect(orderMock).toHaveBeenCalledWith('date', { foreignTable: 'commits', ascending: false });
+    expect(result).toEqual(mockExercise);
+  });
 });

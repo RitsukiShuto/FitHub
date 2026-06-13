@@ -99,8 +99,8 @@ export const aiService = {
       const data = await response.json();
       const content = data.choices[0].message.content.trim();
       return content.split('\n')
-        .map(line => line.replace(/^\d+\.\s*|-\s*/, '').trim())
-        .filter(line => line.length > 0)
+        .map((line: string) => line.replace(/^\d+\.\s*|-\s*/, '').trim())
+        .filter((line: string) => line.length > 0)
         .slice(0, 3);
     } catch (error) {
       console.error('Error calling OpenAI:', error);
