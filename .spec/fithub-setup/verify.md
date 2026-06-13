@@ -30,6 +30,6 @@ PASS
 
 ## PR
 - Target branch: develop
-- Pushed: yes
-- PR URL: N/A (will be updated after creation)
-- Reason (if FAIL or n/a): 
+- Pushed: no
+- PR URL: n/a
+- Reason (if FAIL or n/a): No git remotes found; cannot push or open PR.
