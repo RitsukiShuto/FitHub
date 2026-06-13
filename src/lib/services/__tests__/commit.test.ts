@@ -116,4 +116,42 @@ describe('commitService', () => {
 
     await expect(commitService.recordCommit(userId, input)).rejects.toThrow('Workout record cannot be empty');
   });
+
+  it('gets a commit by id', async () => {
+    const fromMock = vi.mocked(supabase.from);
+    const mockCommit = { id: 'commit-123', project_id: projectId, user_id: userId, date: '2024-01-01' };
+
+    const selectMock = vi.fn().mockReturnThis();
+    const eqMock = vi.fn().mockReturnThis();
+    const singleMock = vi.fn().mockResolvedValue({ data: mockCommit, error: null });
+
+    fromMock.mockImplementation(() => ({
+      select: selectMock,
+      eq: eqMock,
+      single: singleMock,
+    } as any));
+
+    const result = await commitService.getCommitById('commit-123');
+
+    expect(fromMock).toHaveBeenCalledWith('commits');
+    expect(eqMock).toHaveBeenCalledWith('id', 'commit-123');
+    expect(result).toEqual(mockCommit);
+  });
+
+  it('updates commit advice', async () => {
+    const fromMock = vi.mocked(supabase.from);
+    const updateMock = vi.fn().mockReturnThis();
+    const eqMock = vi.fn().mockResolvedValue({ error: null });
+
+    fromMock.mockImplementation(() => ({
+      update: updateMock,
+      eq: eqMock,
+    } as any));
+
+    await commitService.updateCommitAdvice('commit-123', 'Great job!');
+
+    expect(fromMock).toHaveBeenCalledWith('commits');
+    expect(updateMock).toHaveBeenCalledWith({ ai_feedback: 'Great job!' });
+    expect(eqMock).toHaveBeenCalledWith('id', 'commit-123');
+  });
 });

@@ -65,6 +65,35 @@ export const commitService = {
     };
   },
 
+  async getCommitById(commitId: string): Promise<Commit | null> {
+    const { data, error } = await supabase
+      .from('commits')
+      .select(`
+        *,
+        exercises (*)
+      `)
+      .eq('id', commitId)
+      .single();
+
+    if (error) {
+      if (error.code === 'PGRST116') return null; // Not found
+      throw new Error(error.message);
+    }
+
+    return data;
+  },
+
+  async updateCommitAdvice(commitId: string, advice: string): Promise<void> {
+    const { error } = await supabase
+      .from('commits')
+      .update({ ai_feedback: advice })
+      .eq('id', commitId);
+
+    if (error) {
+      throw new Error(error.message);
+    }
+  },
+
   async getCommitsByProject(projectId: string): Promise<Commit[]> {
     const { data, error } = await supabase
       .from('commits')
