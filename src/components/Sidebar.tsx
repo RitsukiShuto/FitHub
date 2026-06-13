@@ -15,6 +15,7 @@ import {
 import { useProject } from '@/lib/context/ProjectContext';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 const navItems = [
   { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
@@ -40,6 +41,14 @@ export default function Sidebar() {
             <LayoutDashboard className="w-5 h-5 text-white" />
           </div>
           <span className="text-xl font-bold tracking-tight text-gray-900">FitHub</span>
+        </Link>
+
+        {/* New Commit Button */}
+        <Link href="/commit" className="mb-6 block">
+          <Button className="w-full justify-start gap-2 bg-black text-white hover:bg-gray-800">
+            <Plus className="w-4 h-4" />
+            New Commit
+          </Button>
         </Link>
 
         {/* Project Switcher */}

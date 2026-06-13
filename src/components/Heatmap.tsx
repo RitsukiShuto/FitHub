@@ -50,7 +50,7 @@ export const Heatmap: React.FC<HeatmapProps> = ({ commits }) => {
   const getIntensityClass = (dateStr: string) => {
     if (!dateStr) return 'bg-transparent';
     const dayCommits = commitsByDate[dateStr];
-    if (!dayCommits || dayCommits.length === 0) return 'bg-gray-100 dark:bg-gray-800';
+    if (!dayCommits || dayCommits.length === 0) return 'bg-[#ebedf0]';
 
     // Calculate intensity based on total exercises/sets
     const totalExercises = dayCommits.reduce((sum, c) => sum + (c.exercises?.length || 0), 0);
@@ -60,11 +60,11 @@ export const Heatmap: React.FC<HeatmapProps> = ({ commits }) => {
 
     const score = totalExercises + (totalSets / 2);
 
-    if (score === 0) return 'bg-gray-100 dark:bg-gray-800';
-    if (score < 3) return 'bg-green-200 dark:bg-green-900';
-    if (score < 6) return 'bg-green-400 dark:bg-green-700';
-    if (score < 10) return 'bg-green-600 dark:bg-green-500';
-    return 'bg-green-800 dark:bg-green-300';
+    if (score === 0) return 'bg-[#ebedf0]';
+    if (score < 3) return 'bg-[#9be9a8]';
+    if (score < 6) return 'bg-[#40c463]';
+    if (score < 10) return 'bg-[#30a14e]';
+    return 'bg-[#216e39]';
   };
 
   const monthLabels = [
@@ -73,8 +73,8 @@ export const Heatmap: React.FC<HeatmapProps> = ({ commits }) => {
   ];
 
   return (
-    <div className="flex flex-col gap-2 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-x-auto">
-      <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Workout Consistency</h3>
+    <div className="flex flex-col gap-2 p-4 bg-white rounded-xl border border-gray-200 shadow-sm overflow-x-auto">
+      <h3 className="text-sm font-medium text-gray-500">Workout Consistency</h3>
       <div className="flex gap-1">
         {weeks.map((week, weekIndex) => (
           <div key={weekIndex} className="flex flex-col gap-1">
@@ -91,11 +91,11 @@ export const Heatmap: React.FC<HeatmapProps> = ({ commits }) => {
       <div className="flex justify-between items-center mt-2 text-xs text-gray-400">
         <span>Less</span>
         <div className="flex gap-1">
-          <div className="w-3 h-3 rounded-sm bg-gray-100 dark:bg-gray-800" />
-          <div className="w-3 h-3 rounded-sm bg-green-200 dark:bg-green-900" />
-          <div className="w-3 h-3 rounded-sm bg-green-400 dark:bg-green-700" />
-          <div className="w-3 h-3 rounded-sm bg-green-600 dark:bg-green-500" />
-          <div className="w-3 h-3 rounded-sm bg-green-800 dark:bg-green-300" />
+          <div className="w-3 h-3 rounded-sm bg-[#ebedf0]" />
+          <div className="w-3 h-3 rounded-sm bg-[#9be9a8]" />
+          <div className="w-3 h-3 rounded-sm bg-[#40c463]" />
+          <div className="w-3 h-3 rounded-sm bg-[#30a14e]" />
+          <div className="w-3 h-3 rounded-sm bg-[#216e39]" />
         </div>
         <span>More</span>
       </div>
