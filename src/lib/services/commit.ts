@@ -110,4 +110,21 @@ export const commitService = {
 
     return data || [];
   },
+
+  async getCommitsByUser(userId: string): Promise<Commit[]> {
+    const { data, error } = await supabase
+      .from('commits')
+      .select(`
+        *,
+        exercises (*)
+      `)
+      .eq('user_id', userId)
+      .order('date', { ascending: false });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data || [];
+  },
 };
