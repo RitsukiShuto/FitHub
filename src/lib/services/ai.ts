@@ -50,5 +50,61 @@ export const aiService = {
       console.error('Error calling OpenAI:', error);
       throw error;
     }
+  },
+
+  async generateFocusPoints(goal: string, resources: string): Promise<string[]> {
+    const apiKey = process.env.OPENAI_API_KEY;
+    
+    if (!apiKey) {
+      console.warn('OPENAI_API_KEY is not set. Returning mock focus points.');
+      return [
+        "Maintain consistent training frequency",
+        "Focus on progressive overload",
+        "Prioritize recovery and sleep"
+      ];
+    }
+
+    const prompt = `
+      Project Goal: ${goal}
+      Available Resources: ${resources}
+      
+      Based on the goal and resources, provide 3 actionable strategic focus points for this fitness project.
+      Keep each focus point short (under 10 words).
+      Return them as a simple bulleted list.
+    `;
+
+    try {
+      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model: 'gpt-3.5-turbo',
+          messages: [
+            { role: 'system', content: 'You are a professional fitness coach.' },
+            { role: 'user', content: prompt }
+          ],
+          max_tokens: 150,
+          temperature: 0.7,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(`OpenAI API error: ${errorData.error?.message || response.statusText}`);
+      }
+
+      const data = await response.json();
+      const content = data.choices[0].message.content.trim();
+      return content.split('\n')
+        .map(line => line.replace(/^\d+\.\s*|-\s*/, '').trim())
+        .filter(line => line.length > 0)
+        .slice(0, 3);
+    } catch (error) {
+      console.error('Error calling OpenAI:', error);
+      throw error;
+    }
   }
 };

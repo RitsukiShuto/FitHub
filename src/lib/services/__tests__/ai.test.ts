@@ -80,4 +80,41 @@ describe('aiService', () => {
 
     await expect(aiService.generateAdvice(mockProject, mockCommit)).rejects.toThrow('OpenAI API error: Invalid API key');
   });
+
+  describe('generateFocusPoints', () => {
+    it('generates focus points successfully', async () => {
+      const mockResponse = {
+        choices: [
+          {
+            message: {
+              content: '1. Consistency is key\n2. Progressive overload\n3. Rest and recovery'
+            }
+          }
+        ]
+      };
+
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
+        json: vi.fn().mockResolvedValue(mockResponse)
+      });
+
+      const points = await aiService.generateFocusPoints('Build muscle', '3 days/week, gym access');
+
+      expect(points).toEqual(['Consistency is key', 'Progressive overload', 'Rest and recovery']);
+    });
+
+    it('returns mock points when API key is missing', async () => {
+      const originalApiKey = process.env.OPENAI_API_KEY;
+      delete process.env.OPENAI_API_KEY;
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+      const points = await aiService.generateFocusPoints('Build muscle', '3 days/week');
+
+      expect(points).toHaveLength(3);
+      expect(points[0]).toBe('Maintain consistent training frequency');
+      expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('OPENAI_API_KEY is not set'));
+      
+      process.env.OPENAI_API_KEY = originalApiKey;
+    });
+  });
 });
