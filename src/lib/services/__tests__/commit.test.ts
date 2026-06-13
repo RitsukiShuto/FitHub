@@ -1,0 +1,119 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { commitService } from '../commit';
+import { supabase } from '../../supabase';
+
+// Mock Supabase client
+vi.mock('../../supabase', () => ({
+  supabase: {
+    from: vi.fn(),
+  },
+}));
+
+describe('commitService', () => {
+  const userId = 'user-123';
+  const projectId = 'proj-123';
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('records a commit with exercises successfully', async () => {
+    const fromMock = vi.mocked(supabase.from);
+
+    const mockCommit = { id: 'commit-123', project_id: projectId, user_id: userId, date: '2024-01-01' };
+    const mockExercises = [
+      { id: 'ex-1', name: 'Bench Press', weight: 80, reps: 10, sets: 3, commit_id: 'commit-123' }
+    ];
+
+    // Mock for 'commits' table
+    const commitInsertMock = vi.fn().mockReturnThis();
+    const commitSelectMock = vi.fn().mockReturnThis();
+    const commitSingleMock = vi.fn().mockResolvedValue({ data: mockCommit, error: null });
+
+    // Mock for 'exercises' table
+    const exInsertMock = vi.fn().mockReturnThis();
+    const exSelectMock = vi.fn().mockResolvedValue({ data: mockExercises, error: null });
+
+    fromMock.mockImplementation((table: string) => {
+      if (table === 'commits') {
+        return {
+          insert: commitInsertMock,
+          select: commitSelectMock,
+          single: commitSingleMock,
+        } as any;
+      }
+      if (table === 'exercises') {
+        return {
+          insert: exInsertMock,
+          select: exSelectMock,
+        } as any;
+      }
+      return {} as any;
+    });
+
+    const input = {
+      project_id: projectId,
+      date: '2024-01-01',
+      exercises: [
+        { name: 'Bench Press', weight: 80, reps: 10, sets: 3 }
+      ],
+    };
+
+    const result = await commitService.recordCommit(userId, input);
+
+    expect(fromMock).toHaveBeenCalledWith('commits');
+    expect(commitInsertMock).toHaveBeenCalledWith([
+      {
+        user_id: userId,
+        project_id: projectId,
+        date: '2024-01-01',
+        notes: undefined,
+      },
+    ]);
+    expect(fromMock).toHaveBeenCalledWith('exercises');
+    expect(exInsertMock).toHaveBeenCalledWith([
+      {
+        commit_id: 'commit-123',
+        name: 'Bench Press',
+        weight: 80,
+        reps: 10,
+        sets: 3,
+      },
+    ]);
+    expect(result.exercises).toEqual(mockExercises);
+  });
+
+  it('rejects negative weights', async () => {
+    const input = {
+      project_id: projectId,
+      date: '2024-01-01',
+      exercises: [
+        { name: 'Bench Press', weight: -10, reps: 10, sets: 3 }
+      ],
+    };
+
+    await expect(commitService.recordCommit(userId, input)).rejects.toThrow('Weight cannot be negative');
+  });
+
+  it('rejects negative reps', async () => {
+    const input = {
+      project_id: projectId,
+      date: '2024-01-01',
+      exercises: [
+        { name: 'Bench Press', weight: 80, reps: -5, sets: 3 }
+      ],
+    };
+
+    await expect(commitService.recordCommit(userId, input)).rejects.toThrow('Reps cannot be negative');
+  });
+
+  it('rejects empty exercise list', async () => {
+    const input = {
+      project_id: projectId,
+      date: '2024-01-01',
+      exercises: [],
+    };
+
+    await expect(commitService.recordCommit(userId, input)).rejects.toThrow('Workout record cannot be empty');
+  });
+});
