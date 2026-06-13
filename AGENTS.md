@@ -20,7 +20,7 @@ FitHub is a fitness management app designed to track training logs (exercises, s
 
 ## Testing Instructions
 - Run all tests: `npm test`
-- (Framework to be determined, likely Jest or Vitest)
+- Framework: Vitest
 
 ## Code Style
 - TypeScript for type safety.

@@ -30,8 +30,16 @@ yes | tool = Vitest, location = src/lib/services/__tests__
 ---
 
 ## Implementation log (filled by dev after successful commit)
-- Commit: <hash> — <subject>
+- Commit: cbaef0f — feat(fithub-setup): implement core data services and validation
 - Files modified:
-  - path/to/file.ext (created | modified)
-- Tests added: <count> (<tool>) | none required
-- Notes: <surprises, follow-ups, or any file touched outside the suggested list with reason>
+  - src/lib/services/__tests__/commit.test.ts (created)
+  - src/lib/services/__tests__/project.test.ts (created)
+  - src/lib/services/commit.ts (created)
+  - src/lib/services/project.ts (created)
+  - src/types/index.ts (created)
+- Tests added: 7 (Vitest)
+- Context & Reference files read:
+  - conductor/tracks/fithub-setup/design.md
+  - conductor/tracks/fithub-setup/tasks/002-supabase-schema.md
+  - AGENTS.md
+- Notes: none required

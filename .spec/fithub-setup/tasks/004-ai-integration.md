@@ -27,8 +27,16 @@ yes | tool = Vitest, location = src/lib/services/__tests__
 ---
 
 ## Implementation log (filled by dev after successful commit)
-- Commit: <hash> — <subject>
+- Commit: 0046a0f9c42bf81907be6d1310afc5b94b1544a6 — feat(fithub-setup): integrate openai for training advice generation
 - Files modified:
-  - path/to/file.ext (created | modified)
-- Tests added: <count> (<tool>) | none required
-- Notes: <surprises, follow-ups, or any file touched outside the suggested list with reason>
+  - src/lib/services/ai.ts (created)
+  - src/app/api/advice/route.ts (created)
+  - src/lib/services/commit.ts (modified)
+  - src/lib/services/__tests__/ai.test.ts (created)
+  - src/lib/services/__tests__/commit.test.ts (modified)
+  - .env.example (modified)
+- Tests added: 5 (Vitest) | none required
+- Context & Reference files read:
+  - conductor/tracks/fithub-setup/design.md
+  - AGENTS.md
+- Notes: Added getCommitById and updateCommitAdvice to commitService to support AI advice persistence. Added OPENAI_API_KEY to .env.example.

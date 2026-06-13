@@ -28,8 +28,15 @@ no
 ---
 
 ## Implementation log (filled by dev after successful commit)
-- Commit: <hash> — <subject>
+- Commit: 20ceddc — feat(fithub-setup): set up supabase schema and client
 - Files modified:
-  - path/to/file.ext (created | modified)
-- Tests added: <count> (<tool>) | none required
-- Notes: <surprises, follow-ups, or any file touched outside the suggested list with reason>
+  - .env.example (created)
+  - package-lock.json (modified)
+  - package.json (modified)
+  - src/lib/supabase.ts (created)
+  - supabase/migrations/20240101000000_init_schema.sql (created)
+- Tests added: none required
+- Context & Reference files read:
+  - conductor/tracks/fithub-setup/design.md
+  - AGENTS.md
+- Notes: Added @supabase/supabase-js dependency to package.json as it was missing but required for the supabase client initialization.

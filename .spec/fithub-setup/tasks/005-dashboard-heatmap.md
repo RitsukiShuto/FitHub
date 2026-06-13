@@ -30,8 +30,14 @@ no
 ---
 
 ## Implementation log (filled by dev after successful commit)
-- Commit: <hash> — <subject>
+- Commit: d9465ca — feat(fithub-setup): implement dashboard UI with activity heatmap and project list
 - Files modified:
-  - path/to/file.ext (created | modified)
-- Tests added: <count> (<tool>) | none required
-- Notes: <surprises, follow-ups, or any file touched outside the suggested list with reason>
+  - src/app/dashboard/page.tsx (created)
+  - src/components/Heatmap.tsx (created)
+  - src/components/ProjectList.tsx (created)
+  - src/lib/services/commit.ts (modified)
+- Tests added: none required
+- Context & Reference files read:
+  - conductor/tracks/fithub-setup/design.md
+  - AGENTS.md
+- Notes: Added getCommitsByUser to commitService to fetch user activity for the heatmap.
