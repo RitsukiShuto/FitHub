@@ -35,8 +35,16 @@ no
 ---
 
 ## Implementation log (filled by dev after successful commit)
-- Commit: <hash> — <subject>
+- Commit: c45728d — feat(screen-specs): implement dashboard views (overview, history, ai advice)
 - Files modified:
-  - path/to/file.ext (created | modified)
-- Tests added: <count> (vitest) | none required
-- Notes: <surprises, follow-ups, or any file touched outside the suggested list with reason>
+  - src/app/(dashboard)/dashboard/page.tsx (modified)
+  - src/app/(dashboard)/dashboard/history/page.tsx (modified)
+  - src/app/(dashboard)/dashboard/advice/page.tsx (modified)
+  - src/components/Heatmap.tsx (modified)
+  - src/app/(dashboard)/dashboard/layout.tsx (created)
+  - src/components/Sidebar.tsx (modified)
+- Tests added: none required
+- Context & Reference files read:
+  - src/components/Heatmap.tsx
+  - src/app/dashboard/page.tsx
+- Notes: none

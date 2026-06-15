@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "@/app/globals.css";
 
 export const metadata: Metadata = {
   title: "FitHub",
@@ -12,8 +12,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="ja" className="antialiased">
+      <body className="min-h-screen bg-white text-slate-900 selection:bg-green-100">
+        {children}
+      </body>
     </html>
   );
 }

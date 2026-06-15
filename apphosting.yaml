@@ -1,5 +1,0 @@
-kind: "AppHostingYaml"
-apiVersion: "v1beta1"
-runConfig:
-  cpu: 1
-  memoryMiB: 1024

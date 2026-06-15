@@ -16,3 +16,6 @@ Test tool: vitest
 | Fix ID  | Title                                       | Triggered by failure in | Files (suggested)                           |
 |---------|---------------------------------------------|-------------------------|---------------------------------------------|
 | fix-001 | Finalize Task 002: Dashboard Shell & Sidebar | Verifier cycle 1        | .spec/screen-specs/tasks/002-dashboard-shell.md |
+| fix-002 | Implement Project Wizard UI and Finalize 003 | Verifier cycle 1        | src/app/projects/new/page.tsx               |
+| fix-003 | Finalize Task 004: Workout Log & Performance Hints | Verifier cycle 1        | .spec/screen-specs/tasks/004-workout-log.md |
+| fix-004 | Finalize Task 005: Dashboard Views           | Verifier cycle 1        | .spec/screen-specs/tasks/005-dashboard-views.md |

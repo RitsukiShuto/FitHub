@@ -12,13 +12,12 @@ FitHub is a fitness management app designed to track training logs (exercises, s
 - Install dependencies: `npm install`
 - Start development server: `npm run dev`
 - Build for production: `npm run build`
-- Deployment: Refer to `docs/deployment.md` for Firebase App Hosting setup.
+- Deployment: Automatic via Vercel integration with GitHub.
 
 ## Development Workflow
 - Next.js App Router is used for routing.
 - Styling is handled via Tailwind CSS.
 - Database and Authentication are managed by Supabase.
-- CI/CD: Automated via GitHub Actions (refer to `.github/workflows/`).
 
 ## Testing Instructions
 - Run all tests: `npm test`
@@ -31,6 +30,6 @@ FitHub is a fitness management app designed to track training logs (exercises, s
 
 ## Architecture Constraints
 - Web first (Next.js).
-- Hosting: Firebase App Hosting (configured via `apphosting.yaml`).
+- Hosting: Vercel (recommended for Next.js).
 - Shared logic should consider future iOS support via React Native (Expo).
 - Relational data structure in Postgres for Project/Commit hierarchies.

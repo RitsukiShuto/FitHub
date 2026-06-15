@@ -115,7 +115,7 @@ export default function CommitPage() {
           <Button variant="outline" size="icon" onClick={() => router.back()}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900">New Commit</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">New Commit</h1>
         </div>
       </div>
 
@@ -126,9 +126,9 @@ export default function CommitPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-700">Project</label>
+              <label className="text-sm font-medium text-slate-700">Project</label>
               <select 
-                className="flex h-10 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 value={activeProject?.id || ''}
                 onChange={(e) => {
                   const project = projects.find(p => p.id === e.target.value);
@@ -145,9 +145,9 @@ export default function CommitPage() {
               </select>
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-700">Commit Message / Notes</label>
+              <label className="text-sm font-medium text-slate-700">Commit Message / Notes</label>
               <textarea
-                className="flex min-h-[100px] w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex min-h-[100px] w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 placeholder="What did you achieve today?"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
@@ -158,7 +158,7 @@ export default function CommitPage() {
 
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-gray-900">Exercises</h2>
+            <h2 className="text-xl font-semibold text-slate-900">Exercises</h2>
             <Button type="button" variant="outline" size="sm" onClick={addExercise} className="gap-2">
               <Plus className="h-4 w-4" /> Add Exercise
             </Button>
@@ -169,7 +169,7 @@ export default function CommitPage() {
               <CardContent className="pt-6">
                 <div className="grid gap-4 md:grid-cols-12 items-end">
                   <div className="md:col-span-5 space-y-2">
-                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Exercise Name</label>
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Exercise Name</label>
                     <Input
                       placeholder="e.g. Bench Press"
                       value={ex.name}
@@ -183,7 +183,7 @@ export default function CommitPage() {
                     )}
                   </div>
                   <div className="md:col-span-2 space-y-2">
-                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Weight (kg)</label>
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Weight (kg)</label>
                     <Input
                       type="number"
                       placeholder="0"
@@ -192,7 +192,7 @@ export default function CommitPage() {
                     />
                   </div>
                   <div className="md:col-span-2 space-y-2">
-                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Reps</label>
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Reps</label>
                     <Input
                       type="number"
                       placeholder="0"
@@ -201,7 +201,7 @@ export default function CommitPage() {
                     />
                   </div>
                   <div className="md:col-span-2 space-y-2">
-                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Sets</label>
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Sets</label>
                     <Input
                       type="number"
                       placeholder="0"
@@ -214,7 +214,7 @@ export default function CommitPage() {
                       type="button"
                       variant="ghost"
                       size="icon"
-                      className="text-gray-400 hover:text-red-600 h-10 w-10"
+                      className="text-slate-400 hover:text-red-600 h-10 w-10"
                       onClick={() => removeExercise(index)}
                       disabled={exercises.length === 1}
                     >
@@ -227,11 +227,11 @@ export default function CommitPage() {
           ))}
         </div>
 
-        <div className="flex justify-end gap-4 pt-4 border-t border-gray-100">
+        <div className="flex justify-end gap-4 pt-4 border-t border-slate-100">
           <Button type="button" variant="ghost" onClick={() => router.back()}>
             Cancel
           </Button>
-          <Button type="submit" className="gap-2 bg-black text-white hover:bg-gray-800 px-8" disabled={isSubmitting}>
+          <Button type="submit" className="gap-2 bg-black text-white hover:bg-slate-800 px-8" disabled={isSubmitting}>
             <Save className="h-4 w-4" />
             {isSubmitting ? 'Committing...' : 'Commit Workout'}
           </Button>

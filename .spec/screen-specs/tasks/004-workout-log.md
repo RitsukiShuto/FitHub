@@ -30,8 +30,15 @@ yes | tool = vitest, location = src/lib/services/__tests__/commit.test.ts
 ---
 
 ## Implementation log (filled by dev after successful commit)
-- Commit: <hash> — <subject>
+- Commit: 2720d8d5617d1375fb577a3407ba164d5f163938 — feat(screen-specs): implement workout log and performance hints
 - Files modified:
-  - path/to/file.ext (created | modified)
-- Tests added: <count> (vitest) | none required
-- Notes: <surprises, follow-ups, or any file touched outside the suggested list with reason>
+  - src/app/(dashboard)/commit/page.tsx (created)
+  - src/lib/services/commit.ts (modified)
+  - src/lib/services/__tests__/commit.test.ts (modified)
+  - src/lib/services/ai.ts (modified)
+- Tests added: 7 (vitest) | none required
+- Context & Reference files read:
+  - src/lib/services/commit.ts
+  - src/types/index.ts
+  - src/lib/services/commit.ts (reference)
+- Notes: Fixed missing Exercise type import in commit.ts and implicit any errors in ai.ts to resolve build failures.

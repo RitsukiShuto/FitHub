@@ -102,12 +102,12 @@ export default function Home() {
                   <div className="h-3 w-3 rounded-full bg-green-500" />
                 </div>
                 <div className="mt-4 space-y-1">
-                  <p><span className="text-blue-400">commit</span> -m <span className="text-green-400">"Bench Press day: 100kg achieved!"</span></p>
+                  <p><span className="text-blue-400">commit</span> -m <span className="text-green-400">&quot;Bench Press day: 100kg achieved!&quot;</span></p>
                   <p className="text-slate-500"># Exercises:</p>
                   <p>- Bench Press: 100kg x 5 sets</p>
                   <p>- Incline DB Press: 32kg x 3 sets</p>
                   <p>- Cable Crossovers: 15kg x 3 sets</p>
-                  <p className="mt-2 text-green-400">Success: 3 exercises committed to 'Road to 100kg'</p>
+                  <p className="mt-2 text-green-400">Success: 3 exercises committed to &apos;Road to 100kg&apos;</p>
                 </div>
               </div>
             </Card>

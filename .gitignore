@@ -1,3 +1,6 @@
+# .spec
+/.spec
+
 # dependencies
 /node_modules
 /.pnp
@@ -27,11 +30,6 @@ yarn-error.log*
 .env*.local
 .env.test
 .env.production
-
-# firebase
-.firebase/
-firebase-debug.log*
-ui-debug.log*
 
 # vercel
 .vercel

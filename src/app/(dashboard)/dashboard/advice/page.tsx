@@ -50,47 +50,47 @@ export default function AdvicePage() {
 
   if (adviceCommits.length === 0) {
     return (
-      <div className="bg-white p-12 rounded-xl border border-dashed border-gray-300 text-center">
-        <BrainCircuit className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-        <h3 className="text-lg font-medium text-gray-900">No AI coaching yet</h3>
-        <p className="text-gray-500">Log more sessions to receive personalized feedback and strategic advice.</p>
+      <div className="bg-white p-12 rounded-xl border border-dashed border-slate-300 text-center">
+        <BrainCircuit className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+        <h3 className="text-lg font-medium text-slate-900">No AI coaching yet</h3>
+        <p className="text-slate-500">Log more sessions to receive personalized feedback and strategic advice.</p>
       </div>
     );
   }
 
   return (
     <div className="space-y-8">
-      <div className="relative border-l-2 border-blue-50 ml-4 pl-8 space-y-12">
+      <div className="relative border-l-2 border-slate-100 ml-4 pl-8 space-y-12">
         {adviceCommits.map((commit) => (
           <div key={commit.id} className="relative">
             {/* Timeline dot */}
-            <div className="absolute -left-[41px] top-0 w-5 h-5 bg-white border-2 border-blue-200 rounded-full flex items-center justify-center">
-              <Lightbulb className="w-3 h-3 text-blue-500" />
+            <div className="absolute -left-[41px] top-0 w-5 h-5 bg-white border-2 border-slate-200 rounded-full flex items-center justify-center">
+              <Lightbulb className="w-3 h-3 text-slate-400" />
             </div>
 
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-gray-900">
+                <span className="text-sm font-bold text-slate-900">
                   {formatDate(commit.date)}
                 </span>
-                <span className="text-xs text-gray-400">— Strategic Feedback</span>
+                <span className="text-xs text-slate-400">— Strategic Feedback</span>
               </div>
 
-              <div className="bg-blue-50/50 border border-blue-100 rounded-xl p-6 relative overflow-hidden">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 relative overflow-hidden">
                 {/* Decorative background icon */}
-                <BrainCircuit className="absolute -right-4 -bottom-4 w-24 h-24 text-blue-500/5 rotate-12" />
+                <BrainCircuit className="absolute -right-4 -bottom-4 w-24 h-24 text-slate-900/5 rotate-12" />
                 
                 <div className="relative z-10">
-                  <div className="prose prose-sm prose-blue max-w-none">
-                    <p className="text-gray-800 leading-relaxed whitespace-pre-wrap">
+                  <div className="prose prose-sm prose-slate max-w-none">
+                    <p className="text-slate-800 leading-relaxed whitespace-pre-wrap">
                       {commit.ai_feedback}
                     </p>
                   </div>
                   
-                  <div className="mt-6 flex items-center gap-4 text-[10px] font-bold uppercase tracking-wider text-blue-400">
+                  <div className="mt-6 flex items-center gap-4 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     <div className="flex -space-x-2">
                       {[1, 2, 3].map((i) => (
-                        <div key={i} className="w-5 h-5 rounded-full bg-blue-100 border-2 border-white" />
+                        <div key={i} className="w-5 h-5 rounded-full bg-slate-100 border-2 border-white" />
                       ))}
                     </div>
                     <span>AI Analysis Complete</span>

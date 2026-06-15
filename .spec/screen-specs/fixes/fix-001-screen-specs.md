@@ -37,8 +37,34 @@ no
 ---
 
 ## Implementation log (filled by dev after successful commit)
-- Commit: <hash> — <subject>
+- Commit: 63eb298 — feat(screen-specs): implement dashboard shell and sidebar
 - Files modified:
-  - .spec/screen-specs/tasks/002-dashboard-shell.md (modified)
+  - .spec/screen-specs/design.md (created)
+  - .spec/screen-specs/fixes/fix-001-screen-specs.md (created)
+  - .spec/screen-specs/intake.md (created)
+  - .spec/screen-specs/scope.md (created)
+  - .spec/screen-specs/tasks.index.md (created)
+  - .spec/screen-specs/tasks/001-foundation-landing.md (created)
+  - .spec/screen-specs/tasks/002-dashboard-shell.md (created)
+  - .spec/screen-specs/tasks/003-project-wizard.md (created)
+  - .spec/screen-specs/tasks/004-workout-log.md (created)
+  - .spec/screen-specs/tasks/005-dashboard-views.md (created)
+  - conductor/plan.md (modified)
+  - src/app/(dashboard)/dashboard/advice/page.tsx (created)
+  - src/app/(dashboard)/dashboard/history/page.tsx (created)
+  - src/app/(dashboard)/dashboard/new-project/page.tsx (created)
+  - src/app/(dashboard)/dashboard/page.tsx (created)
+  - src/app/(dashboard)/dashboard/settings/page.tsx (created)
+  - src/app/(dashboard)/layout.tsx (created)
+  - src/app/dashboard/page.tsx (deleted)
+  - src/components/Header.tsx (created)
+  - src/components/Sidebar.tsx (created)
+  - src/lib/context/ProjectContext.tsx (created)
 - Tests added: 0 (none required)
-- Notes: Finalized uncommitted work from previous session.
+- Context & Reference files read:
+  - .spec/screen-specs/tasks/002-dashboard-shell.md
+  - src/app/(dashboard)/layout.tsx
+  - src/components/Sidebar.tsx
+  - src/components/Header.tsx
+  - src/lib/context/ProjectContext.tsx
+- Notes: Finalized uncommitted work from previous session. Verified code and build. All feature-related files committed including .spec folder as requested.

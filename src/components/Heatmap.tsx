@@ -73,8 +73,8 @@ export const Heatmap: React.FC<HeatmapProps> = ({ commits }) => {
   ];
 
   return (
-    <div className="flex flex-col gap-2 p-4 bg-white rounded-xl border border-gray-200 shadow-sm overflow-x-auto">
-      <h3 className="text-sm font-medium text-gray-500">Workout Consistency</h3>
+    <div className="flex flex-col gap-2 p-4 bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+      <h3 className="text-sm font-medium text-slate-500">Workout Consistency</h3>
       <div className="flex gap-1">
         {weeks.map((week, weekIndex) => (
           <div key={weekIndex} className="flex flex-col gap-1">
@@ -88,7 +88,7 @@ export const Heatmap: React.FC<HeatmapProps> = ({ commits }) => {
           </div>
         ))}
       </div>
-      <div className="flex justify-between items-center mt-2 text-xs text-gray-400">
+      <div className="flex justify-between items-center mt-2 text-xs text-slate-400">
         <span>Less</span>
         <div className="flex gap-1">
           <div className="w-3 h-3 rounded-sm bg-[#ebedf0]" />

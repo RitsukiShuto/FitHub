@@ -35,8 +35,13 @@ yes | tool = vitest, location = src/lib/services/__tests__/ai.test.ts
 ---
 
 ## Implementation log (filled by dev after successful commit)
-- Commit: <hash> — <subject>
+- Commit: 37c37e957fc4821c0ecff07c97b538a71a2dbfc6 — feat(screen-specs): implement project creation wizard UI
 - Files modified:
-  - path/to/file.ext (created | modified)
-- Tests added: <count> (vitest) | none required
-- Notes: <surprises, follow-ups, or any file touched outside the suggested list with reason>
+  - src/app/projects/new/page.tsx (created)
+  - src/lib/services/ai.ts (modified)
+  - src/lib/services/__tests__/ai.test.ts (modified)
+- Tests added: 2 (vitest)
+- Context & Reference files read:
+  - src/lib/services/project.ts
+  - src/lib/services/ai.ts
+- Notes: Combined implementation from Task 003 and Fix 002. AI focus points generation logic was added to aiService and a 4-step wizard UI was created using shadcn/ui components.
